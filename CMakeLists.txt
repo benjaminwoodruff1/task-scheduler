@@ -8,4 +8,15 @@ project(task_scheduler VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
-add_executable(scheduler src/main.cpp)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/lib")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/lib")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
+
+add_executable(scheduler_bin src/main.cpp)
+
+# Assert that Google Test is installed
+find_package(GTest REQUIRED)
+
+add_executable(GTest_unittests_bin tests/GTests.cpp)
+
+target_link_libraries(GTest_unittests_bin PUBLIC gtest gtest_main pthread)
