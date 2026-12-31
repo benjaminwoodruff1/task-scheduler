@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)"
+cd "$SCRIPT_DIR/.."
+
+rm -rf build
+
+cmake -B build
+
+cmake --build build
+
+./build/bin/GTest_unittests_bin
