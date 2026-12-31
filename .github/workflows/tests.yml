@@ -1,0 +1,27 @@
+# Example GitHub Actions YAML config file
+name: Run UT and Integration Testing
+
+on:
+  push:
+    # We run whenever a push is made to master (production) or dev (testing) branches
+    branches: [ "main", "dev" ]
+  pull_request:
+    # Only run tests when merging to production code
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v6
+    # By default, google test libraries aren't installed on the 'ubuntu-latest' image
+    # Luckily, they are distributed using apt. Install them as a prerequisite step
+    - name: Install Google Test
+      run: sudo apt-get update && sudo apt-get install -y libgtest-dev gcovr
+
+    # Run script tests.
+    - name: Run script tests
+      run: |
+        tests/run_all.sh
