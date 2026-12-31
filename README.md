@@ -69,4 +69,4 @@ Built by **Benjamin Woodruff**.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE.txt).
