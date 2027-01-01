@@ -100,6 +100,8 @@ public:
     PriorityQueue& operator=( const PriorityQueue& other ) = default;
     PriorityQueue& operator=( PriorityQueue&& other ) = default;
 
+    const Compare & = comp();
+
     /**
      * @brief Return a const reference to the element at the top of the heap.
      * 
