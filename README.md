@@ -48,12 +48,37 @@ After building:
 ./build/bin/scheduler_bin
 ```
 
+## Performance
+
+`push` and `pop` are O(log n). I checked this by counting how many times the queue compares two signals, using a comparator that counts its own calls. Counts do not depend on the computer's speed.
+
+![Comparisons per item for push and pop as the queue grows from 1,000 to 1,000,000 items](docs/complexity.svg)
+
+| Items (N) | Comparisons per push | Comparisons per pop |
+| ---: | ---: | ---: |
+| 1,000 | 8.0 | 14.5 |
+| 10,000 | 11.4 | 21.2 |
+| 100,000 | 14.7 | 27.9 |
+| 1,000,000 | 18.0 | 34.4 |
+
+- Making the queue 10 times bigger adds about 3.3 levels to the heap (log₂ 10), so push costs about 3.3 more comparisons.
+- Pop makes up to two comparisons per level instead of one, so it costs about twice as much.
+- Items were pushed in ascending order, so every new item climbs to the top. This is the worst case for push.
+- This measures comparisons, not running time.
+
+To reproduce, after building:
+
+```bash
+./build/bin/complexity_bin
+```
+
 ## Project structure
 
 - `include/PriorityQueue.h`: the `PriorityQueue` template and the `Signal` struct
 - `src/main.cpp`: the simulation
 - `tests/GTests.cpp`: unit tests
 - `tests/run_all.sh`: build and test script
+- `bench/complexity.cpp`: counts comparisons as the queue grows
 
 ## Limitations
 
